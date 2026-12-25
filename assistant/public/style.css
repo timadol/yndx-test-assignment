@@ -1,0 +1,188 @@
+* { box-sizing: border-box }
+:root {
+  font: 15px -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  color: #242334;
+  --line: #e7e6ef;
+}
+body {
+  margin: 0;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  overflow: hidden;
+}
+[hidden] { display: none !important }
+#robot {
+  width: min(90px, 100vw);
+  aspect-ratio: 1;
+  display: grid;
+  place-items: center;
+  flex: none;
+}
+canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+#face {
+  font-size: 1em;
+  font-weight: bold;
+  color: #62f1eb;
+  background: #222444;
+  border: 6px solid white;
+  padding: .5em;
+  box-shadow: 0 5px 12px #6355c440;
+  border-radius: 40%;
+  text-align: center;
+}
+#status {
+  color: #726d89;
+  font-size: 14px;
+}
+.standalone, .welcome {
+  flex-direction: column;
+  text-align: center;
+  gap: 0;
+}
+.standalone #robot { width: min(220px, 100vw) }
+.welcome #robot { width: clamp(136px, 27vw, 196px) }
+#welcome { width: 100% }
+.ideas button {
+  background: transparent;
+  cursor: pointer;
+  font: inherit;
+  color: inherit;
+  transition: background .16s;
+}
+.ideas svg {
+  display: block;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  fill: none;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+h1 {
+  margin: 6px 0 10px;
+  font-size: clamp(30px, 6vw, 40px);
+  letter-spacing: -1.5px;
+}
+p {
+  color: #79768b;
+  line-height: 1.5;
+  margin: 0;
+}
+#welcome p {
+  font-size: 17px;
+}
+.ideas {
+  display: flex;
+  gap: 14px;
+  margin: 28px 0 3px;
+  padding: 0 3px;
+}
+.ideas button {
+  flex: 1;
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  text-align: left;
+  padding: 18px;
+  line-height: 1.45;
+  font-weight: 500;
+}
+.ideas button:hover {
+  background: #faf9ff;
+  border-color: #c8c1f7;
+}
+.ideas svg {
+  background: #efebff;
+  color: #7856de;
+  border-radius: 11px;
+  padding: 8px;
+  width: 37px;
+  height: 37px;
+  margin-bottom: 15px;
+}
+.ideas button:nth-child(2) svg {
+  background: #fff0e4;
+  color: #d97339;
+}
+.ideas button:last-child svg {
+  background: #dcf6f1;
+  color: #138779;
+}
+#gallery {
+  flex: 1;
+  min-width: 0;
+  font-size: 14px;
+  display: flex;
+  gap: 9px;
+  padding: 4px 3px;
+  overflow-x: auto;
+  scroll-snap-type: x proximity;
+  scrollbar-width: thin;
+}
+#gallery[inert] { opacity: .65; }
+#gallery button {
+  flex: 1 0 143px;
+  height: 138px;
+  min-width: 0;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  padding: 0;
+  border: none;
+  border-radius: 14px;
+  background: #f0edff;
+  color: #382f61;
+  cursor: pointer;
+  overflow: hidden;
+  font: inherit;
+  text-align: left;
+  scroll-snap-align: start;
+  transition: transform .15s;
+}
+#gallery button:nth-child(3n+2) { background: #ffede6; color: #77383b; }
+#gallery button:nth-child(3n) { background: #dff4ef; color: #184c49; }
+#gallery button:focus-visible { outline: 2px solid #6954e9; }
+#gallery button:hover { transform: translateY(-2px); }
+#gallery svg { display: block; width: 100%; flex: none; height: 55px; }
+#gallery b, #gallery small { display: block; margin: 0 11px; }
+#gallery b {
+  margin-top: 8px; line-height: 17px; overflow-wrap: anywhere;
+  display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden;
+}
+#gallery button::before {
+  content: attr(data-number); position: absolute; left: 10px; top: 9px;
+  padding: 3px 7px; border-radius: 6px; background: #ffffffdc;
+  font-size: 11px; font-weight: bold; letter-spacing: 1px;
+}
+#gallery small { margin-top: auto; margin-bottom: 7px; font-size: 12px; max-width: calc(100% - 22px); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+@media (max-width: 550px) {
+  .ideas {
+    flex-direction: column;
+    gap: 7px;
+    margin: 20px 0 3px;
+  }
+  .ideas button {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    padding: 9px;
+    font-size: 14px;
+  }
+  .ideas br {
+    display: none;
+  }
+  .ideas svg {
+    margin: 0 7px 0 0;
+    width: 32px;
+    height: 32px;
+  }
+  #welcome p {
+    font-size: 15px;
+  }
+}
+@media (max-width: 430px) {
+  body:has(#gallery:not([hidden])) #robot { width: 56px }
+}

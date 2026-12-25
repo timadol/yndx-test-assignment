@@ -1,0 +1,9 @@
+{
+  "name": "@assistant/sdk",
+  "version": "4.0.0",
+  "description": "Browser SDK for the assistant iframe and client tools",
+  "type": "module",
+  "exports": { ".": { "types": "./dist/index.d.ts", "import": "./dist/index.js" } },
+  "files": ["dist"],
+  "scripts": { "build": "tsc -p tsconfig.json", "prepack": "npm run build" }
+}

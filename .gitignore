@@ -1,0 +1,9 @@
+node_modules/
+chat/data/
+.DS_Store
+dist/
+.env
+.env.*
+*.tgz
+*.zip
+*.log

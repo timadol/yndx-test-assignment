@@ -1,0 +1,9 @@
+**/node_modules
+**/dist
+chat/data
+.git
+*.tgz
+.env
+.env.*
+*.zip
+*.log

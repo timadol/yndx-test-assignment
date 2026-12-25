@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="chat-origin" content="{{chatOrigin}}">
+  <title>Ассистент</title>
+  <link rel="stylesheet" href="/style.css">
+  <script type="importmap" nonce="{{nonce}}">{"imports":{"three":"/three.module.js"}}</script>
+  <script type="module" src="/frame.js"></script>
+</head>
+<body class="standalone">
+  <svg hidden xmlns="http://www.w3.org/2000/svg">
+    <symbol id="book" viewBox="0 0 24 24">
+      <path d="M12 6Q7 3 2 5v14q5-2 10 1 5-3 10-1V5q-5-2-10 1v14" />
+    </symbol>
+    <symbol id="film" viewBox="0 0 24 24">
+      <path d="M3 10h18v9q0 2-2 2H5q-2 0-2-2zM3 10 2 6l18-4 1 4zM7 5l3 3m3-4 3 3" />
+    </symbol>
+    <symbol id="note" viewBox="0 0 24 24">
+      <path d="M9 18V6l11-3v12M9 10l11-3" />
+      <ellipse cx="6" cy="18" rx="3" ry="2.5" />
+      <ellipse cx="17" cy="15" rx="3" ry="2.5" />
+    </symbol>
+  </svg>
+  <div id="robot">
+    <canvas aria-label="Робот-ассистент"></canvas>
+    <div id="face" hidden></div>
+  </div>
+  <span id="status" role="status" hidden></span>
+  <div id="welcome" hidden>
+    <h1>Привет! Я ваш ассистент.</h1>
+    <p>Что будем читать, смотреть или слушать?</p>
+    <div class="ideas">
+      <button>
+        <svg><use href="#book" /></svg>Посоветуй книгу <br />на выходные
+      </button>
+      <button>
+        <svg><use href="#film" /></svg>Что посмотреть <br />сегодня вечером?
+      </button>
+      <button>
+        <svg><use href="#note" /></svg>Подбери музыку <br />для работы
+      </button>
+    </div>
+  </div>
+  <main id="gallery" aria-label="Выберите вариант" hidden></main>
+  <template>
+    <svg viewBox="0 0 180 55" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+      <path fill="#d9d2fa" d="M0 0h180v55H0z"/>
+      <circle cx="130" cy="20" r="13" fill="#fff5c3"/>
+      <path fill="#b9afe5" d="M0 18h18v9h14V12h9v23h16v-8h20v7h36v-6h10v9h23V17h20v13h14v25H0z"/>
+      <path fill="#8f83bf" d="M0 44h180v11H0z"/>
+      <path d="M22 44h137" stroke="#483855" stroke-width="2"/>
+      <path fill="#655598" d="M68 44l4-21h32l7 21zM80 24l7-21h4l7 21z"/>
+      <path fill="#ffe1a6" d="M79 30h5v5h-5zm13 0h5v5h-5z"/>
+    </svg>
+  </template>
+  <template>
+    <svg viewBox="0 0 180 55" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+      <path fill="#ffd7c3" d="M0 0h180v55H0z"/>
+      <path fill="#fff5dd" d="M0 46 36 7l28 39 61-16 17-21 38 41v5H0Z"/>
+      <circle cx="123" cy="21" r="13" fill="#ff9977"/>
+      <path fill="#e98b83" d="M0 55L68 16l35 25 36-16 41 22v8z"/>
+      <path fill="#aa5268" d="M0 45l39-16 39 22 60-13 42 13v4H0z"/>
+    </svg>
+  </template>
+  <template>
+    <svg viewBox="0 0 180 55" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+      <path fill="#b9e3da" d="M0 0h180v55H0z"/>
+      <circle cx="123" cy="25" r="17" fill="#ebf8e7"/>
+      <path fill="#87c1bb" d="M0 34q30-17 74 1t106-13v33H0z"/>
+      <path fill="#faf8e6" d="M76 37l13-27v27zM91 18l9 18h-9z"/><path fill="#295157" d="M72 38h32l-7 7H79z"/>
+      <path fill="#dff4ef" d="M0 36q20-10 78 3t102-2v18H0z"/>
+      <path fill="#53978f" d="M0 40q32-8 87 8 58-19 93-10v17H0z"/>
+    </svg>
+  </template>
+</body>
+</html>

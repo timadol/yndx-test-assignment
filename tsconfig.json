@@ -1,0 +1,14 @@
+{
+  "compilerOptions": {
+    "module": "NodeNext",
+    "target": "ES2022",
+    "lib": ["ES2022", "DOM", "DOM.Iterable"],
+    "strict": true,
+    "skipLibCheck": true,
+    "noEmitOnError": true,
+    "rootDir": ".",
+    "outDir": "dist"
+  },
+  "include": ["build.ts", "start.ts", "chat/**/*.ts", "assistant/**/*.ts", "mock-llm/**/*.ts"],
+  "exclude": ["**/node_modules", "**/dist"]
+}

@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="ru">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Чатбот</title>
+    <link rel="stylesheet" href="/style.css" />
+    <meta http-equiv="Content-Security-Policy" content="frame-src {{widgetOrigin}}" />
+    <script type="importmap">{"imports":{"@assistant/sdk":"/assistant.js"}}</script>
+    <script type="module" src="/app.js"></script>
+  </head>
+  <body>
+    <svg hidden xmlns="http://www.w3.org/2000/svg">
+      <symbol id="plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14" /></symbol>
+      <symbol id="panel" viewBox="0 0 24 24">
+        <rect x="3" y="4" width="18" height="16" rx="3" />
+        <path d="M9 4v16" />
+      </symbol>
+      <symbol id="arrow" viewBox="0 0 24 24"><path d="M12 20V4m-7 7 7-7 7 7" /></symbol>
+      <symbol id="person" viewBox="0 0 24 24">
+        <circle cx="12" cy="8" r="4" />
+        <path d="M4 21q0-7 8-7t8 7" />
+      </symbol>
+    </svg>
+    <aside>
+      <div class="brand">
+        <svg viewBox="0 0 32 32">
+          <circle cx="16" cy="16" r="10" fill="currentColor" />
+          <ellipse cx="16" cy="16" rx="17" ry="6" transform="rotate(-35 16 16)" /></svg
+        >Чатбот
+      </div>
+      <button id="new">
+        <svg><use href="#plus" /></svg>Новый чат
+      </button>
+      <small>История</small>
+      <nav></nav>
+      <details id="tools" hidden><summary>Инструменты</summary><div></div></details>
+      <footer>
+        <svg><use href="#person" /></svg><b id="name">Гость</b><button id="account">Войти</button>
+      </footer>
+    </aside>
+    <button id="veil" aria-label="Закрыть меню"></button>
+    <main class="empty">
+      <header>
+        <button id="toggle" aria-label="Меню">
+          <svg><use href="#panel" /></svg>
+        </button>
+        <span id="title">Новый чат</span>
+        <button id="model" title="Настройки модели" aria-label="Настройки модели">Демо ▾</button>
+        <button id="login">Войти</button>
+        <button id="remove" hidden>Удалить чат</button>
+      </header>
+      <section aria-live="polite"></section>
+      <iframe id="assistant" data-url="{{widgetOrigin}}" height="0" title="3D-ассистент"></iframe>
+      <div class="bottom">
+        <div id="error" role="alert"></div>
+        <form id="composer">
+          <textarea
+            rows="1"
+            maxlength="4000"
+            aria-label="Сообщение"
+            placeholder="Напишите сообщение…"
+          ></textarea>
+          <button class="primary" aria-label="Отправить" disabled>
+            <svg><use href="#arrow" /></svg>
+          </button>
+        </form>
+        <small id="notice">Демоверсия · Чатбот отвечает готовыми фразами</small>
+      </div>
+    </main>
+    <dialog>
+      <button id="close" aria-label="Закрыть">×</button>
+      <h2></h2>
+      <p>Войдите или создайте аккаунт, чтобы отправлять сообщения и сохранять чаты.</p>
+      <form id="auth">
+        <label>Логин<input required minlength="2" maxlength="32" autocomplete="username" /></label>
+        <label
+          >Пароль<input
+            required
+            type="password"
+            minlength="6"
+            maxlength="128"
+            placeholder="От 6 символов"
+        /></label>
+        <div role="alert"></div>
+        <button class="primary"></button>
+      </form>
+      <button id="switch"></button>
+    </dialog>
+    <dialog id="settings">
+      <form id="provider" autocomplete="off">
+        <h2>Модель чата</h2>
+        <label>Источник
+          <select id="mode">
+            <option value="mock">Демо · chatbot-mock</option>
+            <option value="custom">Свой сервер · Chat Completions</option>
+          </select>
+        </label>
+        <fieldset id="custom" hidden disabled>
+          <label>URL API<input type="url" required id="endpoint" placeholder="https://api.openai.com/v1" maxlength="2048"></label>
+          <label>Имя модели<input required id="modelId" placeholder="ID модели у провайдера" maxlength="200"></label>
+          <label>API-ключ (если нужен)<input type="password" id="key" autocomplete="off" maxlength="4096"></label>
+          <label class="check"><input type="checkbox" id="useTools" checked> Инструменты ассистента и MCP</label>
+          <p>При отправке провайдер получит до 30 сообщений текущего чата и результаты вызванных инструментов. Выбор модели сохранится во вкладке. После перезагрузки ключ нужно ввести заново.</p>
+        </fieldset>
+        <p id="demoHint">Локальная модель отвечает готовыми фразами. Попробуйте попросить подборку фильмов.</p>
+        <div role="alert"></div>
+        <button class="primary">Применить</button>
+        <button type="button" id="cancel">Отмена</button>
+      </form>
+    </dialog>
+  </body>
+</html>

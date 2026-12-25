@@ -1,0 +1,17 @@
+{
+  "name": "chatbot-demo",
+  "private": true,
+  "type": "module",
+  "engines": { "node": ">=22.12" },
+  "workspaces": ["assistant-sdk", "chat", "assistant"],
+  "scripts": {
+    "build": "npm run build --workspace @assistant/sdk && tsc && node dist/build.js",
+    "prestart": "npm ci --prefer-offline --ignore-scripts --no-audit --no-fund && npm run build",
+    "start": "node dist/start.js"
+  },
+  "devDependencies": {
+    "@assistant/sdk": "4.0.0",
+    "@types/node": "22.15.17",
+    "typescript": "5.9.3"
+  }
+}

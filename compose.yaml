@@ -1,0 +1,30 @@
+services:
+  mock-llm:
+    build: { context: ., target: mock-llm }
+    ports:
+      - "127.0.0.1:3002:3002"
+  assistant:
+    build: { context: ., target: assistant }
+    ports:
+      - "127.0.0.1:3001:3001"
+    environment:
+      CHAT_ORIGIN: ${CHAT_ORIGIN:-http://localhost:3000}
+  chat:
+    build:
+      context: .
+      target: chat
+      args:
+        ASSISTANT_URL: ${ASSISTANT_URL:-http://localhost:3001}
+    ports:
+      - "127.0.0.1:3000:3000"
+    environment:
+      DATA_DIR: /app/data
+      MOCK_URL: http://mock-llm:3002/v1/chat/completions
+      LLM_ALLOWED_ORIGINS: ${LLM_ALLOWED_ORIGINS:-http://mock-llm:3002}
+      MCP_TOOLS: ${MCP_TOOLS:-}
+      MCP_URL: ${MCP_URL:-}
+      NODE_ENV: ${NODE_ENV:-development}
+    volumes:
+      - chats:/app/data
+volumes:
+  chats:
